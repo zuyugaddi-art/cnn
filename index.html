@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zellow - Find Your Dream Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #0066cc;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #0066cc;
+        }
+
+        .btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 500;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: #0066cc;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0052a3;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #0066cc;
+            border: 2px solid #0066cc;
+        }
+
+        .btn-secondary:hover {
+            background: #0066cc;
+            color: white;
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 80px;
+            min-height: calc(100vh - 80px);
+        }
+
+        .page {
+            display: none;
+            padding: 2rem 0;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0066cc, #004499);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Search Bar */
+        .search-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin: -2rem auto 2rem;
+            max-width: 800px;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            min-width: 200px;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #0066cc;
+        }
+
+        /* Filters */
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .filter-group label {
+            font-weight: 500;
+            color: #555;
+        }
+
+        .filter-group select,
+        .filter-group input {
+            padding: 0.5rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+
+        /* Property Grid */
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .property-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .property-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .property-image {
+            width: 100%;
+            height: 200px;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .property-info {
+            padding: 1.5rem;
+        }
+
+        .property-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #0066cc;
+            margin-bottom: 0.5rem;
+        }
+
+        .property-address {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .property-details {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #555;
+        }
+
+        .property-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        /* Forms */
+        .form-container {
+            max-width: 400px;
+            margin: 2rem auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #0066cc;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .sidebar {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            height: fit-content;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 0.75rem;
+            text-decoration: none;
+            color: #333;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #0066cc;
+            color: white;
+        }
+
+        .dashboard-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Property Detail Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .modal-image {
+            width: 100%;
+            height: 300px;
+            background: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-info {
+            padding: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .search-form {
+                flex-direction: column;
+            }
+
+            .dashboard {
+                grid-template-columns: 1fr;
+            }
+
+            .filters {
+                flex-direction: column;
+            }
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .mb-2 {
+            margin-bottom: 1rem;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">Zellow</div>
+            <div class="nav-links">
+                <a href="#" onclick="showPage('home')">Home</a>
+                <a href="#" onclick="showPage('search')">Search</a>
+                <div id="auth-links">
+                    <a href="#" onclick="showPage('login')" class="btn btn-secondary">Login</a>
+                    <a href="#" onclick="showPage('signup')" class="btn btn-primary">Sign Up</a>
+                </div>
+                <div id="user-links" class="hidden">
+                    <a href="#" onclick="showPage('dashboard')">Dashboard</a>
+                    <a href="#" onclick="logout()" class="btn btn-secondary">Logout</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <section class="hero">
+                <div class="container">
+                    <h1>Find Your Dream Home</h1>
+                    <p>Discover the perfect property with Zellow's comprehensive real estate platform</p>
+                </div>
+            </section>
+
+            <div class="container">
+                <div class="search-container">
+                    <form class="search-form" onsubmit="searchProperties(event)">
+                        <input type="text" id="search-location" class="search-input" placeholder="Enter city, state, or neighborhood">
+                        <button type="submit" class="btn btn-primary">Search</button>
+                    </form>
+                </div>
+
+                <h2>Featured Properties</h2>
+                <div id="featured-properties" class="properties-grid">
+                    <!-- Properties will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Page -->
+        <div id="search" class="page">
+            <div class="container">
+                <h1>Search Properties</h1>
+                
+                <div class="search-container">
+                    <form class="search-form" onsubmit="searchProperties(event)">
+                        <input type="text" id="search-location-page" class="search-input" placeholder="Enter city, state, or neighborhood">
+                        <button type="submit" class="btn btn-primary">Search</button>
+                    </form>
+                </div>
+
+                <div class="filters">
+                    <div class="filter-group">
+                        <label>Property Type</label>
+                        <select id="filter-type" onchange="applyFilters()">
+                            <option value="">All Types</option>
+                            <option value="house">House</option>
+                            <option value="apartment">Apartment</option>
+                            <option value="commercial">Commercial</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Min Price</label>
+                        <input type="number" id="filter-min-price" placeholder="Min Price" onchange="applyFilters()">
+                    </div>
+                    <div class="filter-group">
+                        <label>Max Price</label>
+                        <input type="number" id="filter-max-price" placeholder="Max Price" onchange="applyFilters()">
+                    </div>
+                    <div class="filter-group">
+                        <label>Bedrooms</label>
+                        <select id="filter-bedrooms" onchange="applyFilters()">
+                            <option value="">Any</option>
+                            <option value="1">1+</option>
+                            <option value="2">2+</option>
+                            <option value="3">3+</option>
+                            <option value="4">4+</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="search-results" class="properties-grid">
+                    <!-- Search results will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Login Page -->
+        <div id="login" class="page">
+            <div class="container">
+                <div class="form-container">
+                    <h2 class="text-center mb-2">Login to Zellow</h2>
+                    <div id="login-alert"></div>
+                    <form onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="login-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="login-password" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+                    </form>
+                    <p class="text-center" style="margin-top: 1rem;">
+                        Don't have an account? <a href="#" onclick="showPage('signup')">Sign up here</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Signup Page -->
+        <div id="signup" class="page">
+            <div class="container">
+                <div class="form-container">
+                    <h2 class="text-center mb-2">Sign Up for Zellow</h2>
+                    <div id="signup-alert"></div>
+                    <form onsubmit="handleSignup(event)">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="signup-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="signup-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Password</label>
+                            <input type="password" id="signup-password" required minlength="6">
+                        </div>
+                        <div class="form-group">
+                            <label>User Type</label>
+                            <select id="signup-type" required>
+                                <option value="">Select Type</option>
+                                <option value="buyer">Buyer</option>
+                                <option value="agent">Agent/Owner</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Sign Up</button>
+                    </form>
+                    <p class="text-center" style="margin-top: 1rem;">
+                        Already have an account? <a href="#" onclick="showPage('login')">Login here</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Page -->
+        <div id="dashboard" class="page">
+            <div class="container">
+                <div class="dashboard">
+                    <div class="sidebar">
+                        <ul>
+                            <li><a href="#" onclick="showDashboardSection('saved')" class="dashboard-link active">Saved Properties</a></li>
+                            <li><a href="#" onclick="showDashboardSection('listings')" class="dashboard-link">My Listings</a></li>
+                            <li><a href="#" onclick="showDashboardSection('add-listing')" class="dashboard-link">Add Listing</a></li>
+                            <li><a href="#" onclick="showDashboardSection('inquiries')" class="dashboard-link">Inquiries</a></li>
+                        </ul>
+                    </div>
+                    <div class="dashboard-content">
+                        <div id="dashboard-saved" class="dashboard-section">
+                            <h2>Saved Properties</h2>
+                            <div id="saved-properties" class="properties-grid">
+                                <!-- Saved properties will be loaded here -->
+                            </div>
+                        </div>
+                        <div id="dashboard-listings" class="dashboard-section hidden">
+                            <h2>My Listings</h2>
+                            <div id="my-listings" class="properties-grid">
+                                <!-- User's listings will be loaded here -->
+                            </div>
+                        </div>
+                        <div id="dashboard-add-listing" class="dashboard-section hidden">
+                            <h2>Add New Listing</h2>
+                            <div id="listing-alert"></div>
+                            <form onsubmit="handleAddListing(event)">
+                                <div class="form-group">
+                                    <label>Property Title</label>
+                                    <input type="text" id="listing-title" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Address</label>
+                                    <input type="text" id="listing-address" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>City</label>
+                                    <input type="text" id="listing-city" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>State</label>
+                                    <input type="text" id="listing-state" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Price</label>
+                                    <input type="number" id="listing-price" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Property Type</label>
+                                    <select id="listing-type" required>
+                                        <option value="">Select Type</option>
+                                        <option value="house">House</option>
+                                        <option value="apartment">Apartment</option>
+                                        <option value="commercial">Commercial</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Bedrooms</label>
+                                    <input type="number" id="listing-bedrooms" min="0" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Bathrooms</label>
+                                    <input type="number" id="listing-bathrooms" min="0" step="0.5" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Square Feet</label>
+                                    <input type="number" id="listing-sqft" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Description</label>
+                                    <textarea id="listing-description" rows="4" required></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label>Contact Phone</label>
+                                    <input type="tel" id="listing-phone" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary">Add Listing</button>
+                            </form>
+                        </div>
+                        <div id="dashboard-inquiries" class="dashboard-section hidden">
+                            <h2>Property Inquiries</h2>
+                            <div id="inquiries-list">
+                                <!-- Inquiries will be loaded here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Property Detail Modal -->
+    <div id="property-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div id="modal-property-image" class="modal-image">Property Image</div>
+            <div class="modal-info">
+                <div id="modal-property-details">
+                    <!-- Property details will be loaded here -->
+                </div>
+                <div style="margin-top: 2rem;">
+                    <h3>Contact Agent</h3>
+                    <form onsubmit="handleInquiry(event)">
+                        <div class="form-group">
+                            <label>Your Name</label>
+                            <input type="text" id="inquiry-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Your Email</label>
+                            <input type="email" id="inquiry-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Message</label>
+                            <textarea id="inquiry-message" rows="4" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Send Inquiry</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentUser = null;
+        let currentProperty = null;
+        let allProperties = [];
+        let filteredProperties = [];
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeApp();
+        });
+
+        function initializeApp() {
+            // Check if user is logged in
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                updateAuthUI();
+            }
+
+            // Initialize sample data if not exists
+            if (!localStorage.getItem('properties')) {
+                initializeSampleData();
+            }
+
+            // Load properties
+            loadProperties();
+            displayFeaturedProperties();
+        }
+
+        function initializeSampleData() {
+            const sampleProperties = [
+                {
+                    id: 1,
+                    title: "Beautiful Family Home",
+                    address: "123 Oak Street",
+                    city: "San Francisco",
+                    state: "CA",
+                    price: 850000,
+                    type: "house",
+                    bedrooms: 3,
+                    bathrooms: 2,
+                    sqft: 1800,
+                    description: "Charming family home with modern updates and a beautiful garden.",
+                    phone: "(555) 123-4567",
+                    agentId: "agent1",
+                    featured: true
+                },
+                {
+                    id: 2,
+                    title: "Modern Downtown Apartment",
+                    address: "456 Pine Avenue",
+                    city: "New York",
+                    state: "NY",
+                    price: 650000,
+                    type: "apartment",
+                    bedrooms: 2,
+                    bathrooms: 1,
+                    sqft: 1200,
+                    description: "Sleek modern apartment in the heart of downtown with city views.",
+                    phone: "(555) 987-6543",
+                    agentId: "agent2",
+                    featured: true
+                },
+                {
+                    id: 3,
+                    title: "Commercial Office Space",
+                    address: "789 Business Blvd",
+                    city: "Los Angeles",
+                    state: "CA",
+                    price: 1200000,
+                    type: "commercial",
+                    bedrooms: 0,
+                    bathrooms: 3,
+                    sqft: 3000,
+                    description: "Prime commercial space perfect for growing businesses.",
+                    phone: "(555) 456-7890",
+                    agentId: "agent3",
+                    featured: false
+                }
+            ];
+
+            localStorage.setItem('properties', JSON.stringify(sampleProperties));
+            localStorage.setItem('users', JSON.stringify([]));
+            localStorage.setItem('savedProperties', JSON.stringify({}));
+            localStorage.setItem('inquiries', JSON.stringify([]));
+        }
+
+        // Authentication functions
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const user = users.find(u => u.email === email && u.password === password);
+
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                updateAuthUI();
+                showAlert('login-alert', 'Login successful!', 'success');
+                setTimeout(() => showPage('home'), 1000);
+            } else {
+                showAlert('login-alert', 'Invalid email or password', 'error');
+            }
+        }
+
+        function handleSignup(event) {
+            event.preventDefault();
+            const name = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const password = document.getElementById('signup-password').value;
+            const type = document.getElementById('signup-type').value;
+
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            
+            if (users.find(u => u.email === email)) {
+                showAlert('signup-alert', 'Email already exists', 'error');
+                return;
+            }
+
+            const newUser = {
+                id: Date.now().toString(),
+                name,
+                email,
+                password,
+                type,
+                createdAt: new Date().toISOString()
+            };
+
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+
+            currentUser = newUser;
+            localStorage.setItem('currentUser', JSON.stringify(newUser));
+            updateAuthUI();
+            showAlert('signup-alert', 'Account created successfully!', 'success');
+            setTimeout(() => showPage('home'), 1000);
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            updateAuthUI();
+            showPage('home');
+        }
+
+        function updateAuthUI() {
+            const authLinks = document.getElementById('auth-links');
+            const userLinks = document.getElementById('user-links');
+
+            if (currentUser) {
+                authLinks.classList.add('hidden');
+                userLinks.classList.remove('hidden');
+            } else {
+                authLinks.classList.remove('hidden');
+                userLinks.classList.add('hidden');
+            }
+        }
+
+        // Property functions
+        function loadProperties() {
+            allProperties = JSON.parse(localStorage.getItem('properties') || '[]');
+            filteredProperties = [...allProperties];
+        }
+
+        function displayFeaturedProperties() {
+            const container = document.getElementById('featured-properties');
+            const featured = allProperties.filter(p => p.featured);
+            container.innerHTML = featured.map(property => createPropertyCard(property)).join('');
+        }
+
+        function createPropertyCard(property) {
+            return `
+                <div class="property-card" onclick="showPropertyDetail(${property.id})">
+                    <div class="property-image">Property Image</div>
+                    <div class="property-info">
+                        <div class="property-price">$${property.price.toLocaleString()}</div>
+                        <div class="property-address">${property.address}, ${property.city}, ${property.state}</div>
+                        <div class="property-details">
+                            <span>${property.bedrooms} bed</span>
+                            <span>${property.bathrooms} bath</span>
+                            <span>${property.sqft} sqft</span>
+                        </div>
+                        <div class="property-actions">
+                            <button class="btn btn-secondary" onclick="event.stopPropagation(); toggleSaveProperty(${property.id})">
+                                ${isPropertySaved(property.id) ? 'Saved' : 'Save'}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function searchProperties(event) {
+            event.preventDefault();
+            const location = document.getElementById('search-location').value || 
+                           document.getElementById('search-location-page').value;
+            
+            if (location) {
+                filteredProperties = allProperties.filter(property => 
+                    property.city.toLowerCase().includes(location.toLowerCase()) ||
+                    property.state.toLowerCase().includes(location.toLowerCase()) ||
+                    property.address.toLowerCase().includes(location.toLowerCase())
+                );
+            } else {
+                filteredProperties = [...allProperties];
+            }
+
+            applyFilters();
+            showPage('search');
+        }
+
+        function applyFilters() {
+            const type = document.getElementById('filter-type').value;
+            const minPrice = parseInt(document.getElementById('filter-min-price').value) || 0;
+            const maxPrice = parseInt(document.getElementById('filter-max-price').value) || Infinity;
+            const bedrooms = parseInt(document.getElementById('filter-bedrooms').value) || 0;
+
+            let filtered = [...filteredProperties];
+
+            if (type) {
+                filtered = filtered.filter(p => p.type === type);
+            }
+
+            filtered = filtered.filter(p => p.price >= minPrice && p.price <= maxPrice);
+
+            if (bedrooms > 0) {
+                filtered = filtered.filter(p => p.bedrooms >= bedrooms);
+            }
+
+            displaySearchResults(filtered);
+        }
+
+        function displaySearchResults(properties) {
+            const container = document.getElementById('search-results');
+            if (properties.length === 0) {
+                container.innerHTML = '<p>No properties found matching your criteria.</p>';
+            } else {
+                container.innerHTML = properties.map(property => createPropertyCard(property)).join('');
+            }
+        }
+
+        function showPropertyDetail(propertyId) {
+            currentProperty = allProperties.find(p => p.id === propertyId);
+            if (!currentProperty) return;
+
+            const modal = document.getElementById('property-modal');
+            const details = document.getElementById('modal-property-details');
+
+            details.innerHTML = `
+                <h2>${currentProperty.title}</h2>
+                <div class="property-price">$${currentProperty.price.toLocaleString()}</div>
+                <div class="property-address">${currentProperty.address}, ${currentProperty.city}, ${currentProperty.state}</div>
+                <div class="property-details" style="margin: 1rem 0;">
+                    <span>${currentProperty.bedrooms} bed</span>
+                    <span>${currentProperty.bathrooms} bath</span>
+                    <span>${currentProperty.sqft} sqft</span>
+                    <span>${currentProperty.type}</span>
+                </div>
+                <p>${currentProperty.description}</p>
+                <p><strong>Contact:</strong> ${currentProperty.phone}</p>
+            `;
+
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('property-modal').classList.remove('active');
+        }
+
+        function handleInquiry(event) {
+            event.preventDefault();
+            if (!currentUser) {
+                alert('Please login to send inquiries');
+                return;
+            }
+
+            const name = document.getElementById('inquiry-name').value;
+            const email = document.getElementById('inquiry-email').value;
+            const message = document.getElementById('inquiry-message').value;
+
+            const inquiry = {
+                id: Date.now().toString(),
+                propertyId: currentProperty.id,
+                propertyTitle: currentProperty.title,
+                agentId: currentProperty.agentId,
+                senderName: name,
+                senderEmail: email,
+                message: message,
+                createdAt: new Date().toISOString()
+            };
+
+            const inquiries = JSON.parse(localStorage.getItem('inquiries') || '[]');
+            inquiries.push(inquiry);
+            localStorage.setItem('inquiries', JSON.stringify(inquiries));
+
+            alert('Inquiry sent successfully!');
+            closeModal();
+        }
+
+        // Saved properties functions
+        function isPropertySaved(propertyId) {
+            if (!currentUser) return false;
+            const saved = JSON.parse(localStorage.getItem('savedProperties') || '{}');
+            return saved[currentUser.id] && saved[currentUser.id].includes(propertyId);
+        }
+
+        function toggleSaveProperty(propertyId) {
+            if (!currentUser) {
+                alert('Please login to save properties');
+                return;
+            }
+
+            const saved = JSON.parse(localStorage.getItem('savedProperties') || '{}');
+            if (!saved[currentUser.id]) {
+                saved[currentUser.id] = [];
+            }
+
+            const index = saved[currentUser.id].indexOf(propertyId);
+            if (index > -1) {
+                saved[currentUser.id].splice(index, 1);
+            } else {
+                saved[currentUser.id].push(propertyId);
+            }
+
+            localStorage.setItem('savedProperties', JSON.stringify(saved));
+            
+            // Refresh current view
+            if (document.getElementById('home').classList.contains('active')) {
+                displayFeaturedProperties();
+            } else if (document.getElementById('search').classList.contains('active')) {
+                applyFilters();
+            } else if (document.getElementById('dashboard').classList.contains('active')) {
+                loadSavedProperties();
+            }
+        }
+
+        // Dashboard functions
+        function showDashboardSection(section) {
+            // Hide all sections
+            document.querySelectorAll('.dashboard-section').forEach(s => s.classList.add('hidden'));
+            document.querySelectorAll('.dashboard-link').forEach(l => l.classList.remove('active'));
+
+            // Show selected section
+            document.getElementById(`dashboard-${section}`).classList.remove('hidden');
+            event.target.classList.add('active');
+
+            // Load section data
+            switch(section) {
+                case 'saved':
+                    loadSavedProperties();
+                    break;
+                case 'listings':
+                    loadMyListings();
+                    break;
+                case 'inquiries':
+                    loadInquiries();
+                    break;
+            }
+        }
+
+        function loadSavedProperties() {
+            if (!currentUser) return;
+
+            const saved = JSON.parse(localStorage.getItem('savedProperties') || '{}');
+            const savedIds = saved[currentUser.id] || [];
+            const savedProperties = allProperties.filter(p => savedIds.includes(p.id));
+
+            const container = document.getElementById('saved-properties');
+            if (savedProperties.length === 0) {
+                container.innerHTML = '<p>No saved properties yet.</p>';
+            } else {
+                container.innerHTML = savedProperties.map(property => createPropertyCard(property)).join('');
+            }
+        }
+
+        function loadMyListings() {
+            if (!currentUser) return;
+
+            const myListings = allProperties.filter(p => p.agentId === currentUser.id);
+            const container = document.getElementById('my-listings');
+            
+            if (myListings.length === 0) {
+                container.innerHTML = '<p>No listings yet. <a href="#" onclick="showDashboardSection(\'add-listing\')">Add your first listing</a></p>';
+            } else {
+                container.innerHTML = myListings.map(property => createPropertyCard(property)).join('');
+            }
+        }
+
+        function handleAddListing(event) {
+            event.preventDefault();
+            if (!currentUser || currentUser.type !== 'agent') {
+                showAlert('listing-alert', 'Only agents can add listings', 'error');
+                return;
+            }
+
+            const newListing = {
+                id: Date.now(),
+                title: document.getElementById('listing-title').value,
+                address: document.getElementById('listing-address').value,
+                city: document.getElementById('listing-city').value,
+                state: document.getElementById('listing-state').value,
+                price: parseInt(document.getElementById('listing-price').value),
+                type: document.getElementById('listing-type').value,
+                bedrooms: parseInt(document.getElementById('listing-bedrooms').value),
+                bathrooms: parseFloat(document.getElementById('listing-bathrooms').value),
+                sqft: parseInt(document.getElementById('listing-sqft').value),
+                description: document.getElementById('listing-description').value,
+                phone: document.getElementById('listing-phone').value,
+                agentId: currentUser.id,
+                featured: false,
+                createdAt: new Date().toISOString()
+            };
+
+            allProperties.push(newListing);
+            localStorage.setItem('properties', JSON.stringify(allProperties));
+
+            showAlert('listing-alert', 'Listing added successfully!', 'success');
+            event.target.reset();
+            loadMyListings();
+        }
+
+        function loadInquiries() {
+            if (!currentUser) return;
+
+            const inquiries = JSON.parse(localStorage.getItem('inquiries') || '[]');
+            const myInquiries = inquiries.filter(i => i.agentId === currentUser.id);
+
+            const container = document.getElementById('inquiries-list');
+            if (myInquiries.length === 0) {
+                container.innerHTML = '<p>No inquiries yet.</p>';
+            } else {
+                container.innerHTML = myInquiries.map(inquiry => `
+                    <div style="background: #f8f9fa; padding: 1rem; border-radius: 5px; margin-bottom: 1rem;">
+                        <h4>${inquiry.propertyTitle}</h4>
+                        <p><strong>From:</strong> ${inquiry.senderName} (${inquiry.senderEmail})</p>
+                        <p><strong>Message:</strong> ${inquiry.message}</p>
+                        <p><strong>Date:</strong> ${new Date(inquiry.createdAt).toLocaleDateString()}</p>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // Navigation functions
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+
+            // Special handling for dashboard
+            if (pageId === 'dashboard') {
+                if (!currentUser) {
+                    showPage('login');
+                    return;
+                }
+                showDashboardSection('saved');
+            }
+        }
+
+        // Utility functions
+        function showAlert(containerId, message, type) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+            setTimeout(() => container.innerHTML = '', 5000);
+        }
+
+        // Close modal when clicking outside
+        document.getElementById('property-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>
